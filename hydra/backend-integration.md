@@ -32,8 +32,11 @@ settle), see [Hydra & Architecture]({{ '/hydra/' | relative_url }}).
 - **No retries on writes.** The backend retries only read requests (twice, with
   backoff). A `POST` is sent once, because `/prepare`, `/start`, and `/vote` are
   not idempotent. Long operations get long client timeouts: 5 minutes for
-  `/prepare`, 12 minutes for `/start`, 16 minutes for `/settle/close`. `/vote`
-  uses the 30-second default.
+  `/prepare`, 12 minutes for `/start`, and 30 minutes by default for
+  `/settle/close`, which can wait for the head's contestation deadline. The
+  `HYDRA_SETTLE_CLOSE_TIMEOUT_MS` environment variable, in milliseconds,
+  replaces the 30 minutes; a missing, non-numeric, or non-positive value uses
+  the default. `/vote` uses the 30-second default.
 
 ## Startup
 
