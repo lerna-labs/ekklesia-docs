@@ -1,5 +1,21 @@
 # docs
 
+## 1.4.1
+
+### Patch Changes
+
+- 7c22c0f: Correct the F-008 entry of the security audit page. CIP-179 is still
+  Proposed, not final: version 4 was merged on 23 June 2026 and a breaking
+  version 5 on 21 July 2026. Both versions specify integer tags for question
+  types. The page no longer says the migration is scheduled under
+  `ekklesia/2.0`; it states that the migration has not shipped and is tracked in
+  lerna-labs/ekklesia-hydra#105.
+- 7d82691: Correct the client timeout the Backend to Hydra Calls page gives for
+  `/settle/close`. The backend now waits 30 minutes by default, not 16, and the
+  `HYDRA_SETTLE_CLOSE_TIMEOUT_MS` environment variable overrides it.
+- 071637e: Update the `cross-spawn` build-tooling dependency to 7.1.2 in the
+  lockfile, which clears GHSA-ghv9-86vm-4v8m.
+
 ## 1.4.0
 
 ### Minor Changes
