@@ -56,7 +56,10 @@
 
   <div id="redoc-container"></div>
 
-  <script src="https://cdn.redoc.ly/redoc/latest/bundles/redoc.standalone.js"></script>
+  <!-- Pinned 2.x UMD bundle with SRI (same convention as mermaid in _includes/head.html):
+       cdn.redoc.ly "latest" now serves Redoc 3.x, an ES module that fails as a classic
+       script and exposes no window.Redoc global (issue #194). -->
+  <script src="https://cdn.jsdelivr.net/npm/redoc@2.5.4/bundles/redoc.standalone.js" integrity="sha384-w447zOpYfw/1Tv/5AK9NfHTlQIqE3RVR6KY62jCyy9zNDgO64cMwGGP1Fj0zJVf5" crossorigin="anonymous"></script>
   <script>
     Redoc.init('{{ page.spec_url | relative_url }}', {
       scrollYOffset: 56,
