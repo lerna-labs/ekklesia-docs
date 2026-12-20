@@ -1,5 +1,27 @@
 # docs
 
+## 1.4.1
+
+### Patch Changes
+
+- 7c22c0f: Correct the F-008 entry of the security audit page. CIP-179 is still
+  Proposed, not final: version 4 was merged on 23 June 2026 and a breaking
+  version 5 on 21 July 2026. Both versions specify integer tags for question
+  types. The page no longer says the migration is scheduled under
+  `ekklesia/2.0`; it states that the migration has not shipped and is tracked in
+  lerna-labs/ekklesia-hydra#105.
+- 5cd3bbf: Fix the API spec pages (/api/voting/spec/, /api/voting/spec-v0/,
+  /api/proposals/spec/) rendering empty. The Redoc bundle is now pinned to the
+  versioned 2.5.4 UMD build on jsdelivr with a sha384 SRI hash, matching the
+  mermaid loader convention: cdn.redoc.ly "latest" now serves a Redoc 3.x ES
+  module that fails as a classic script and exposes no window.Redoc global.
+  Closes #194.
+- 7d82691: Correct the client timeout the Backend to Hydra Calls page gives for
+  `/settle/close`. The backend now waits 30 minutes by default, not 16, and the
+  `HYDRA_SETTLE_CLOSE_TIMEOUT_MS` environment variable overrides it.
+- 071637e: Update the `cross-spawn` build-tooling dependency to 7.1.2 in the
+  lockfile, which clears GHSA-ghv9-86vm-4v8m.
+
 ## 1.4.0
 
 ### Minor Changes
