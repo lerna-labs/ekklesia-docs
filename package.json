@@ -1,6 +1,6 @@
 {
   "name": "docs",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "All the docs, all the info.",
   "private": true,
   "main": "index.js",
